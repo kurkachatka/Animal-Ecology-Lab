@@ -12,7 +12,7 @@ div.data <- read_excel('DiversityDB1.xlsx', sheet = 'Census')
 
 
 
-# ------------- ZwiÄ…zek biorÃ³Å¼norodnoÅ›ci i gradientu zurbanizowania --------------
+# ------------- Zwiazek bioroznorodnosci i gradientu zurbanizowania --------------
 
 
 # przygotowanie danych ze zliczonymi gatunkami dla kaÅ¼dego punktu
@@ -29,16 +29,16 @@ n_spec <- as.data.frame(n_spec)
 
 # Wizualizacja
 
-spec_plot1 <- n_spec %>% 
-  ggplot(aes(y = N_spec, x = VEGETATION)) +
-  geom_point(size = 6,alpha = 0.7, position = position_jitter()) +
-  geom_smooth(method = 'lm', color = 'red4', linewidth = 2) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Liczba gatunków', x = 'Indeks roœlinnoœci',
-       tag = 'A1')
+# spec_plot1 <- n_spec %>% 
+#   ggplot(aes(y = N_spec, x = VEGETATION)) +
+#   geom_point(size = 6,alpha = 0.7, position = position_jitter()) +
+#   geom_smooth(method = 'lm', color = 'red4', linewidth = 2) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Liczba gatunków', x = 'Indeks roœlinnoœci',
+#        tag = 'A1')
 
 
 # spec_plot2 <- n_spec %>% 
@@ -55,19 +55,20 @@ spec_plot1 <- n_spec %>%
 
 spec_plot3 <- n_spec %>% 
   ggplot(aes(y = N_spec, x = SEALED)) +
-  geom_point(size = 6,alpha = 0.7, position = position_jitter()) +
+  geom_point(size = 4,alpha = 0.7, position = position_jitter()) +
   geom_smooth(method = 'lm', color = 'red4', linewidth = 2) +
   theme_classic() +
   theme(axis.title = element_text(size = 15),
         axis.text = element_text(size = 12),
         plot.tag = element_text(size = 20)) +
-  labs(y = 'Liczba gatunków', x = 'Indeks powierzchni uszczelnionej',
-       tag = 'A2')
+  labs(y = 'Liczba gatunków', x = 'Indeks powierzchni uszczelnionej', tag = 'A')
 
 
-spec_plot <- grid.arrange(spec_plot1, 
-             #spec_plot2, 
-             spec_plot3, ncol = 2)
+
+
+# spec_plot <- grid.arrange(spec_plot1, 
+#              #spec_plot2, 
+#              spec_plot3, ncol = 2)
 
 
 # przygotowanie danych ze zliczonymi rodzinami
@@ -84,15 +85,15 @@ n_fam <- as.data.frame(n_fam)
 
 # Wizualizacja
 
-fam_plot1 <- n_fam %>% ggplot(aes(N_fam, x = VEGETATION)) +
-  geom_point(size = 4,alpha = 0.7, position = position_jitter()) +
-  geom_smooth(method = 'lm', color = 'seagreen', linewidth = 2) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Liczba rodzin', x = 'Indeks roœlinnoœci',
-       tag = 'B1')
+# fam_plot1 <- n_fam %>% ggplot(aes(N_fam, x = VEGETATION)) +
+#   geom_point(size = 4,alpha = 0.7, position = position_jitter()) +
+#   geom_smooth(method = 'lm', color = 'seagreen', linewidth = 2) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Liczba rodzin', x = 'Indeks roœlinnoœci',
+#        tag = 'B1')
 
 # fam_plot2 <- n_fam %>% ggplot(aes(N_fam, x = WATER)) +
 #   geom_point(size = 6,alpha = 0.7, position = position_jitter(width = 0.01)) +
@@ -112,13 +113,14 @@ fam_plot3 <- n_fam %>% ggplot(aes(N_fam, x = SEALED)) +
   theme(axis.title = element_text(size = 15),
         axis.text = element_text(size = 12),
         plot.tag = element_text(size = 20)) +
-  labs(y = 'Liczba rodzin', x = 'Indeks powierzchni uszczelnionej',
-       tag = 'B2')
+  labs(y = 'Liczba rodzin', x = 'Indeks powierzchni uszczelnionej', tag = B)
 
 
-fam_plot <- grid.arrange(fam_plot1, 
-                         #fam_plot2,
-                         fam_plot3, ncol = 2)
+
+
+# fam_plot <- grid.arrange(fam_plot1, 
+#                          #fam_plot2,
+#                          fam_plot3, ncol = 2)
 
 
 # przygotowanie danych ze zliczonymi rzÄ™dami
@@ -135,15 +137,15 @@ n_ord <- as.data.frame(n_ord)
 
 # Wizualizacja
 
-ord_plot1 <- n_ord %>% ggplot(aes(N_ord, x = VEGETATION)) +
-  geom_point(size = 4,alpha = 0.7, position = position_jitter()) +
-  geom_smooth(method = 'lm', color = 'royalblue', linewidth = 2) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Liczba rzêdów', x = 'Indeks roœlinnoœci',
-       tag = 'C1')
+# ord_plot1 <- n_ord %>% ggplot(aes(N_ord, x = VEGETATION)) +
+#   geom_point(size = 4,alpha = 0.7, position = position_jitter()) +
+#   geom_smooth(method = 'lm', color = 'royalblue', linewidth = 2) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Liczba rzêdów', x = 'Indeks roœlinnoœci',
+#        tag = 'C1')
 
 
 # ord_plot2 <- n_ord %>% ggplot(aes(N_ord, x = WATER)) +
@@ -164,24 +166,24 @@ ord_plot3 <- n_ord %>% ggplot(aes(N_ord, x = SEALED)) +
         axis.text = element_text(size = 12),
         plot.tag = element_text(size = 20)) +
   labs(y = 'Liczba rzêdów', x = 'Indeks powierzchni uszczelnionej',
-       tag = 'C2')
+       tag = 'C')
 
-ord_plot <- grid.arrange(ord_plot1,
-                         #ord_plot2,
-                         ord_plot3, ncol = 2)
+# 
+# ord_plot <- grid.arrange(ord_plot1,
+#                          #ord_plot2,
+#                          ord_plot3, ncol = 2)
 
-# wspó³ny wykres
+# wspolny wykres
 
-grid.arrange(spec_plot,
-             fam_plot,
-             ord_plot, nrow = 2)
+grid.arrange(spec_plot3,
+             fam_plot3,
+             ord_plot3, nrow = 1)
 
 
 
 # analiza korelacji Spearmana (ze wzgledu na brak normalnosci rozkladu zmiennych)
 
-cor.test(n_spec$N_spec, n_spec$VEGETATION, method = 'spearman')
-
+# cor.test(n_spec$N_spec, n_spec$VEGETATION, method = 'spearman')
 
 #cor.test(n_spec$N_spec, n_spec$WATER, method = 'spearman')
 
@@ -191,7 +193,7 @@ cor.test(n_spec$N_spec, n_spec$SEALED, method = 'spearman')
 
 # analiza korelacji Spearmana
 
-cor.test(n_fam$N_fam, n_fam$VEGETATION, method = 'spearman')
+# cor.test(n_fam$N_fam, n_fam$VEGETATION, method = 'spearman')
 
 # cor.test(n_fam$N_fam, n_fam$WATER, method = 'spearman')
 
@@ -202,11 +204,12 @@ cor.test(n_fam$N_fam, n_fam$SEALED, method = 'spearman')
 
 # Korelacje Spearmana
 
-cor.test(n_ord$N_ord, n_ord$VEGETATION, method = 'spearman')
+# cor.test(n_ord$N_ord, n_ord$VEGETATION, method = 'spearman')
 
 # cor.test(n_ord$N_ord, n_ord$WATER, method = 'spearman')
 
 cor.test(n_ord$N_ord, n_ord$SEALED, method = 'spearman')
+
 
 
 # Bioroznorodnosc funckjonalna
@@ -227,15 +230,15 @@ n_food <- as.data.frame(n_food)
 
 # Wizualizacja
 
-food_plot1 <- n_food %>% ggplot(aes(N_food, x = VEGETATION)) +
-  geom_point(size = 4,alpha = 0.7, position = position_jitter()) +
-  geom_smooth(method = 'lm', color = 'goldenrod2', linewidth = 2) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Liczba grup pokarmowych', x = 'Indeks roœlinnoœci',
-       tag = 'A1')
+# food_plot1 <- n_food %>% ggplot(aes(N_food, x = VEGETATION)) +
+#   geom_point(size = 4,alpha = 0.7, position = position_jitter()) +
+#   geom_smooth(method = 'lm', color = 'goldenrod2', linewidth = 2) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Liczba grup pokarmowych', x = 'Indeks roœlinnoœci',
+#        tag = 'A1')
 
 # food_plot2 <- n_food %>% ggplot(aes(N_food, x = WATER)) +
 #   geom_point(size = 6,alpha = 0.7, position = position_jitter(width = 0.01)) +
@@ -255,12 +258,12 @@ food_plot3 <- n_food %>% ggplot(aes(N_food, x = SEALED)) +
         axis.text = element_text(size = 12),
         plot.tag = element_text(size = 20)) +
   labs(y = 'Liczba grup pokarmowych', x = 'Indeks powierzchni uszczelnionej',
-       tag = 'A2')
+       tag = 'A')
 
 
-food_plot <- grid.arrange(food_plot1,
-             # food_plot2,
-             food_plot3, ncol = 2)
+# food_plot <- grid.arrange(food_plot1,
+#              # food_plot2,
+#              food_plot3, ncol = 2)
 
 
 
@@ -279,15 +282,15 @@ n_behav <- as.data.frame(n_behav)
 # Wizualizacja
 
 
-behav_plot1 <- n_behav %>% ggplot(aes(N_behav, x = VEGETATION)) +
-  geom_point(size = 4,alpha = 0.7, position = position_jitter()) +
-  geom_smooth(method = 'lm', color = 'deeppink4', linewidth = 2) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Liczba grup behawioralnych', x = 'Indeks roœlinnoœci',
-       tag = 'B1')
+# behav_plot1 <- n_behav %>% ggplot(aes(N_behav, x = VEGETATION)) +
+#   geom_point(size = 4,alpha = 0.7, position = position_jitter()) +
+#   geom_smooth(method = 'lm', color = 'deeppink4', linewidth = 2) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Liczba grup behawioralnych', x = 'Indeks roœlinnoœci',
+#        tag = 'B1')
 
 # behav_plot2 <- n_behav %>% ggplot(aes(N_behav, x = WATER)) +
 #   geom_point(size = 6,alpha = 0.7, position = position_jitter(width = 0.01)) +
@@ -307,22 +310,22 @@ behav_plot3 <- n_behav %>% ggplot(aes(N_behav, x = SEALED)) +
         axis.text = element_text(size = 12),
         plot.tag = element_text(size = 20)) +
   labs(y = 'Liczba grup behawioralnych', x = 'Indeks powierzchni uszczelnionej',
-       tag = 'B2')
+       tag = 'B')
 
-behav_plot <- grid.arrange(behav_plot1,
-             #behav_plot2,
-             behav_plot3, ncol = 2)
+# behav_plot <- grid.arrange(behav_plot1,
+#              #behav_plot2,
+#              behav_plot3, ncol = 2)
 
 
 # wspólny wykres
 
-grid.arrange(food_plot,
-             behav_plot, nrow = 1)
+grid.arrange(food_plot3,
+             behav_plot3, nrow = 1)
 
 
 # Korelacje Spearmana
 
-cor.test(n_food$N_food, n_food$VEGETATION, method = 'spearman')
+# cor.test(n_food$N_food, n_food$VEGETATION, method = 'spearman')
 
 # cor.test(n_food$N_food, n_food$WATER, method = 'spearman')
 
@@ -342,17 +345,17 @@ cor.test(n_behav$N_behav, n_behav$SEALED, method = 'spearman')
 
 
 
-#-------Porownanie wymagaÅ„ siedliskowych grup w Å›rodowisku zurbanizowanym-------
+#-------Porownanie wymagan siedliwskowych grup w srodowisku zurbanizowanym-------
 
 # Porowanie grup takosnomicznych
 
 div.data %>% group_by(ORDER) %>% summarise(N_GAT = n_distinct(SPECIES),
                                            MEDIANA_VEGE = median(VEGETATION),
-                                           IQR_VEGE = IQR(VEGETATION),
-                                           MEDIANA_WATER = median(WATER),
-                                           IQR_WATER = IQR(WATER),
-                                           MEDIANA_SEALED = median(SEALED),
-                                           IQR_SEALED = IQR(SEALED))
+                                           IQR_VEGE = IQR(VEGETATION))
+                                           # MEDIANA_WATER = median(WATER),
+                                           # IQR_WATER = IQR(WATER),
+                                           # MEDIANA_SEALED = median(SEALED),
+                                           # IQR_SEALED = IQR(SEALED))
 
 
 # Wizualizacja
@@ -379,20 +382,20 @@ ord_boxplot1 <- div.data %>%
 #   labs(y = 'Indeks dostêpnoœci wody', x = 'Rz¹d',
 #        tag = 'B')
 
-ord_boxplot3 <- div.data %>% 
-  ggplot(aes(x = ORDER, y = SEALED)) +
-  geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text.y = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks powierzchni uszczelnionej', x = 'Rz¹d',
-       tag = 'B')
+# ord_boxplot3 <- div.data %>% 
+#   ggplot(aes(x = ORDER, y = SEALED)) +
+#   geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text.y = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks powierzchni uszczelnionej', x = 'Rz¹d',
+#        tag = 'B')
 
-grid.arrange(ord_boxplot1,
-             #ord_boxplot2,
-             ord_boxplot3, ncol = 2)
+# grid.arrange(ord_boxplot1,
+#              #ord_boxplot2,
+#              ord_boxplot3, ncol = 2)
 
 
 
@@ -401,11 +404,11 @@ grid.arrange(ord_boxplot1,
 
 div.data %>% group_by(FOOD) %>% summarise(N_GAT = n_distinct(SPECIES),
                                            MEDIANA_VEGE = median(VEGETATION),
-                                           IQR_VEGE = IQR(VEGETATION),
-                                           MEDIANA_WATER = median(WATER),
-                                           IQR_WATER = IQR(WATER),
-                                           MEDIANA_SEALED = median(SEALED),
-                                           IQR_SEALED = IQR(SEALED))
+                                           IQR_VEGE = IQR(VEGETATION))
+                                           # MEDIANA_WATER = median(WATER),
+                                           # IQR_WATER = IQR(WATER),
+                                           # MEDIANA_SEALED = median(SEALED),
+                                           # IQR_SEALED = IQR(SEALED))
 
 food_boxplot1 <- div.data %>%
   ggplot(aes(x = FOOD, y = VEGETATION)) +
@@ -416,7 +419,7 @@ food_boxplot1 <- div.data %>%
         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
         plot.tag = element_text(size = 20)) +
   labs(y = 'Indeks roœlinnoœci', x = 'Grupa pokarmowa',
-       tag = 'A')
+       tag = 'B')
 
 # food_boxplot2 <- div.data %>% 
 #   ggplot(aes(x = FOOD, y = WATER)) +
@@ -429,21 +432,21 @@ food_boxplot1 <- div.data %>%
 #   labs(y = 'Indeks dostêpnoœci wody', x = 'Grupa pokarmowa',
 #        tag = 'B')
 
-food_boxplot3 <- div.data %>% na.omit() %>% 
-  ggplot(aes(x = FOOD, y = SEALED)) +
-  geom_boxplot(size = 0.8, fill = 'goldenrod2', alpha = 0.9) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks powierzchni uszczelnionej', x = 'Grupa pokarmowa',
-       tag = 'B')
+# food_boxplot3 <- div.data %>% na.omit() %>% 
+#   ggplot(aes(x = FOOD, y = SEALED)) +
+#   geom_boxplot(size = 0.8, fill = 'goldenrod2', alpha = 0.9) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks powierzchni uszczelnionej', x = 'Grupa pokarmowa',
+#        tag = 'B')
 
 
-grid.arrange(food_boxplot1,
-             #food_boxplot2,
-             food_boxplot3, ncol = 2)
+# grid.arrange(food_boxplot1,
+#              #food_boxplot2,
+#              food_boxplot3, ncol = 2)
 
 
 
@@ -451,22 +454,22 @@ grid.arrange(food_boxplot1,
 
 div.data %>% group_by(BEHAV) %>% summarise(N_GAT = n_distinct(SPECIES),
                                           MEDIANA_VEGE = median(VEGETATION),
-                                          IQR_VEGE = IQR(VEGETATION),
-                                          MEDIANA_WATER = median(WATER),
-                                          IQR_WATER = IQR(WATER),
-                                          MEDIANA_SEALED = median(SEALED),
-                                          IQR_SEALED = IQR(SEALED))
+                                          IQR_VEGE = IQR(VEGETATION))
+                                          # MEDIANA_WATER = median(WATER),
+                                          # IQR_WATER = IQR(WATER),
+                                          # MEDIANA_SEALED = median(SEALED),
+                                          # IQR_SEALED = IQR(SEALED))
 
-behav_boxplot1 <- div.data %>% 
-  ggplot(aes(x = BEHAV, y = VEGETATION)) +
-  geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks roœlinnoœci', x = 'Grupa behawioralna',
-       tag = 'A')
+# behav_boxplot1 <- div.data %>% 
+#   ggplot(aes(x = BEHAV, y = VEGETATION)) +
+#   geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks roœlinnoœci', x = 'Grupa behawioralna',
+#        tag = 'A')
 
 # behav_boxplot2 <- div.data %>% 
 #   ggplot(aes(x = BEHAV, y = WATER)) +
@@ -488,26 +491,26 @@ behav_boxplot3 <- div.data %>%
         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
         plot.tag = element_text(size = 20)) +
   labs(y = 'Indeks powierzchni uszczelnionej', x = 'Grupa behawioralna',
-       tag = 'B')
+       tag = 'C')
 
-grid.arrange(behav_boxplot1,
-             #behav_boxplot2,
-             behav_boxplot3, ncol = 2)
+# grid.arrange(behav_boxplot1,
+#              #behav_boxplot2,
+#              behav_boxplot3, ncol = 2)
 
 
 # lepsze wykresy
 
 
-ord_boxplot1.1 <- div.data %>% filter(ORDER != 'Coraciiformes') %>% 
-  ggplot(aes(x = ORDER, y = VEGETATION)) +
-  geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks roœlinnoœci', x = 'Rz¹d',
-       tag = 'A')
+# ord_boxplot1.1 <- div.data %>% filter(ORDER != 'Coraciiformes') %>% 
+#   ggplot(aes(x = ORDER, y = VEGETATION)) +
+#   geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks roœlinnoœci', x = 'Rz¹d',
+#        tag = 'A')
 
 # ord_boxplot2 <- div.data %>% 
 #   ggplot(aes(x = ORDER, y = WATER)) +
@@ -520,20 +523,23 @@ ord_boxplot1.1 <- div.data %>% filter(ORDER != 'Coraciiformes') %>%
 #   labs(y = 'Indeks dostêpnoœci wody', x = 'Rz¹d',
 #        tag = 'B')
 
-ord_boxplot3.1 <- div.data %>% filter(ORDER != 'Alcedinidae') %>% 
-  ggplot(aes(x = ORDER, y = SEALED)) +
-  geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text.y = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks powierzchni uszczelnionej', x = 'Rz¹d',
-       tag = 'B')
+# ord_boxplot3.1 <- div.data %>% filter(ORDER != 'Alcedinidae') %>% 
+#   ggplot(aes(x = ORDER, y = SEALED)) +
+#   geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text.y = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks powierzchni uszczelnionej', x = 'Rz¹d',
+#        tag = 'B')
 
-grid.arrange(ord_boxplot1.1,
-             #ord_boxplot2,
-             ord_boxplot3.1, ncol = 2)
+
+
+# wspolny wykres
+
+
+grid.arrange(ord_boxplot1, food_boxplot1, behav_boxplot3, ncol = 3)
 
 
 #porownanie grup
@@ -548,7 +554,7 @@ kruskal.test(data = div.data_reduced, VEGETATION~ORDER)
 
 #kruskal.test(data = div.data_reduced, WATER~BEHAV)
 
-kruskal.test(data = div.data_reduced, SEALED~ORDER)
+# kruskal.test(data = div.data_reduced, SEALED~ORDER)
 
 
 # test post-hoc Dunna
@@ -558,67 +564,67 @@ dunnTest(data = div.data_reduced, VEGETATION~as.factor(ORDER), method = 'bonferr
 
 # dunnTest(data = div.data, WATER~as.factor(ORDER), method = 'bonferroni')
 
-dunnTest(data = div.data_reduced, SEALED~as.factor(ORDER), method = 'bonferroni')
+# dunnTest(data = div.data_reduced, SEALED~as.factor(ORDER), method = 'bonferroni')
 
 
 
 
-
-behav_boxplot1.1 <- div.data %>% filter(BEHAV != 'Aerial Forager' & BEHAV != 'Aerial insectivore' & BEHAV != 'Aerial Dive') %>%
-  ggplot(aes(x = BEHAV, y = VEGETATION)) +
-  geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks roœlinnoœci', x = 'Grupa behawioralna',
-       tag = 'A')
-
-
-behav_boxplot3.1 <- div.data %>% filter(BEHAV != 'Aerial Forager' & BEHAV != 'Aerial insectivore') %>%
-  ggplot(aes(x = BEHAV, y = SEALED)) +
-  geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks powierzchni uszczelnionej', x = 'Grupa behawioralna',
-       tag = 'B')
-
-grid.arrange(behav_boxplot1.1,
-             #behav_boxplot2.1,
-             behav_boxplot3.1, ncol = 2)
-
-
+# 
+# behav_boxplot1.1 <- div.data %>% filter(BEHAV != 'Aerial Forager' & BEHAV != 'Aerial insectivore' & BEHAV != 'Aerial Dive') %>%
+#   ggplot(aes(x = BEHAV, y = VEGETATION)) +
+#   geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks roœlinnoœci', x = 'Grupa behawioralna',
+#        tag = 'A')
+# 
+# 
+# behav_boxplot3.1 <- div.data %>% filter(BEHAV != 'Aerial Forager' & BEHAV != 'Aerial insectivore') %>%
+#   ggplot(aes(x = BEHAV, y = SEALED)) +
+#   geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks powierzchni uszczelnionej', x = 'Grupa behawioralna',
+#        tag = 'B')
+# 
+# grid.arrange(behav_boxplot1.1,
+#              #behav_boxplot2.1,
+#              behav_boxplot3.1, ncol = 2)
 
 
-food_boxplot1.1 <- div.data_reduced %>%
-  ggplot(aes(x = FOOD, y = VEGETATION)) +
-  geom_boxplot(size = 0.8, fill = 'goldenrod2', alpha = 0.9) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks roœlinnoœci', x = 'Grupa pokarmowa',
-       tag = 'A')
-
-food_boxplot3.1 <- div.data_reduced %>% na.omit() %>% 
-  ggplot(aes(x = FOOD, y = SEALED)) +
-  geom_boxplot(size = 0.8, fill = 'goldenrod2', alpha = 0.9) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks powierzchni uszczelnionej', x = 'Grupa pokarmowa',
-       tag = 'B')
 
 
-grid.arrange(food_boxplot1,
-             food_boxplot3, ncol = 2)
+# food_boxplot1.1 <- div.data_reduced %>%
+#   ggplot(aes(x = FOOD, y = VEGETATION)) +
+#   geom_boxplot(size = 0.8, fill = 'goldenrod2', alpha = 0.9) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks roœlinnoœci', x = 'Grupa pokarmowa',
+#        tag = 'A')
+# 
+# food_boxplot3.1 <- div.data_reduced %>% na.omit() %>% 
+#   ggplot(aes(x = FOOD, y = SEALED)) +
+#   geom_boxplot(size = 0.8, fill = 'goldenrod2', alpha = 0.9) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks powierzchni uszczelnionej', x = 'Grupa pokarmowa',
+#        tag = 'B')
+# 
+# 
+# grid.arrange(food_boxplot1,
+#              food_boxplot3, ncol = 2)
 
 
 
@@ -632,7 +638,7 @@ kruskal.test(data = div.data_reduced, VEGETATION~FOOD)
 
 #kruskal.test(data = div.data, WATER~FOOD)
 
-kruskal.test(data = div.data_reduced, SEALED~FOOD)
+# kruskal.test(data = div.data_reduced, SEALED~FOOD)
 
 # test post-hoc Dunna
 
@@ -641,7 +647,7 @@ dunnTest(data = div.data_reduced, VEGETATION~as.factor(FOOD), method = 'bonferro
 
 #dunnTest(data = div.data, WATER~as.factor(FOOD), method = 'bonferroni')
 
-dunnTest(data = div.data, SEALED~as.factor(FOOD), method = 'bonferroni')
+# dunnTest(data = div.data, SEALED~as.factor(FOOD), method = 'bonferroni')
 
 
 
@@ -657,19 +663,19 @@ div.data_reduced <- div.data %>%
 
 kruskal.test(data = div.data_reduced, VEGETATION~BEHAV)
 
-kruskal.test(data = div.data_reduced, WATER~BEHAV)
-
-kruskal.test(data = div.data_reduced, SEALED~BEHAV)
+# kruskal.test(data = div.data_reduced, WATER~BEHAV)
+# 
+# kruskal.test(data = div.data_reduced, SEALED~BEHAV)
 
 
 # test post-hoc Dunna
 
 
 dunnTest(data = div.data_reduced, VEGETATION~as.factor(BEHAV), method = 'bonferroni')
-
-dunnTest(data = div.data_reduced, WATER~as.factor(BEHAV), method = 'bonferroni')
-
-dunnTest(data = div.data_reduced, SEALED~as.factor(BEHAV), method = 'bonferroni')
+# 
+# dunnTest(data = div.data_reduced, WATER~as.factor(BEHAV), method = 'bonferroni')
+# 
+# dunnTest(data = div.data_reduced, SEALED~as.factor(BEHAV), method = 'bonferroni')
 
 
 
