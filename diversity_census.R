@@ -460,16 +460,16 @@ div.data %>% group_by(BEHAV) %>% summarise(N_GAT = n_distinct(SPECIES),
                                           # MEDIANA_SEALED = median(SEALED),
                                           # IQR_SEALED = IQR(SEALED))
 
-# behav_boxplot1 <- div.data %>% 
-#   ggplot(aes(x = BEHAV, y = VEGETATION)) +
-#   geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
-#   theme_classic() +
-#   theme(axis.title = element_text(size = 15),
-#         axis.text = element_text(size = 12),
-#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-#         plot.tag = element_text(size = 20)) +
-#   labs(y = 'Indeks roœlinnoœci', x = 'Grupa behawioralna',
-#        tag = 'A')
+behav_boxplot1 <- div.data %>%
+  ggplot(aes(x = BEHAV, y = VEGETATION)) +
+  geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
+  theme_classic() +
+  theme(axis.title = element_text(size = 15),
+        axis.text = element_text(size = 12),
+        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+        plot.tag = element_text(size = 20)) +
+  labs(y = 'Indeks roœlinnoœci', x = 'Grupa behawioralna',
+       tag = 'C')
 
 # behav_boxplot2 <- div.data %>% 
 #   ggplot(aes(x = BEHAV, y = WATER)) +
@@ -482,16 +482,16 @@ div.data %>% group_by(BEHAV) %>% summarise(N_GAT = n_distinct(SPECIES),
 #   labs(y = 'Indeks dostêpnoœci wody', x = 'Grupa behawioralna',
 #        tag = 'B')
 
-behav_boxplot3 <- div.data %>%
-  ggplot(aes(x = BEHAV, y = SEALED)) +
-  geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks powierzchni uszczelnionej', x = 'Grupa behawioralna',
-       tag = 'C')
+# behav_boxplot3 <- div.data %>%
+#   ggplot(aes(x = BEHAV, y = SEALED)) +
+#   geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks powierzchni uszczelnionej', x = 'Grupa behawioralna',
+#        tag = 'C')
 
 # grid.arrange(behav_boxplot1,
 #              #behav_boxplot2,
@@ -539,7 +539,7 @@ behav_boxplot3 <- div.data %>%
 # wspolny wykres
 
 
-grid.arrange(ord_boxplot1, food_boxplot1, behav_boxplot3, ncol = 3)
+grid.arrange(ord_boxplot1, food_boxplot1, behav_boxplot1, ncol = 3)
 
 
 #porownanie grup
