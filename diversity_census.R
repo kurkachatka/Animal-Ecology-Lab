@@ -8,14 +8,14 @@ library(FSA)
 setwd("C:/Users/marta/OneDrive - University of Gdansk/Dydaktyka/Ekologia zwierz¹t/Animal-Ecology-Lab")
 
 
-div.data <- read_excel('DiversityDB1.xlsx', sheet = 'Census')
+div.data <- read_excel('DiversityDB1.xlsx')
 
 
 
 # ------------- Zwiazek bioroznorodnosci i gradientu zurbanizowania --------------
 
 
-# przygotowanie danych ze zliczonymi gatunkami dla kaÅ¼dego punktu
+# przygotowanie danych ze zliczonymi gatunkami dla kazdego punktu
 
 n_spec <- div.data %>% 
   group_by(GRUP, POINT) %>% 
@@ -113,7 +113,7 @@ fam_plot3 <- n_fam %>% ggplot(aes(N_fam, x = SEALED)) +
   theme(axis.title = element_text(size = 15),
         axis.text = element_text(size = 12),
         plot.tag = element_text(size = 20)) +
-  labs(y = 'Liczba rodzin', x = 'Indeks powierzchni uszczelnionej', tag = B)
+  labs(y = 'Liczba rodzin', x = 'Indeks powierzchni uszczelnionej', tag = 'B')
 
 
 
@@ -335,9 +335,9 @@ cor.test(n_food$N_food, n_food$SEALED, method = 'spearman')
 
 # Korelacje Spearmana
 
-cor.test(n_behav$N_behav, n_behav$VEGETATION, method = 'spearman')
+#cor.test(n_behav$N_behav, n_behav$VEGETATION, method = 'spearman')
 
-#cor.test(n_behav$N_behav, n_behav$WATER, method = 'spearman')
+# cor.test(n_behav$N_behav, n_behav$WATER, method = 'spearman')
 
 cor.test(n_behav$N_behav, n_behav$SEALED, method = 'spearman')
 
@@ -346,6 +346,72 @@ cor.test(n_behav$N_behav, n_behav$SEALED, method = 'spearman')
 
 
 #-------Porownanie wymagan siedliwskowych grup w srodowisku zurbanizowanym-------
+
+div.data.ord <- div.data %>% filter(ORDER != 'Coraciiformes' &
+                                      ORDER != 'Accipitriformes' &
+                                      ORDER != 'Pelecaniformes' &
+                                      ORDER != 'Suliformes')
+
+
+ord_boxplot1.1 <- div.data.ord %>% 
+  ggplot(aes(x = ORDER, y = VEGETATION)) +
+  geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
+  theme_classic() +
+  theme(axis.title = element_text(size = 15),
+        axis.text = element_text(size = 12),
+        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+        plot.tag = element_text(size = 20)) +
+  labs(y = 'Indeks roœlinnoœci', x = 'Rz¹d',
+       tag = 'A')
+
+
+
+
+
+div.data.food <- div.data %>% filter(FOOD != 'Birds' &
+                                       FOOD != 'Herbivore')
+
+food_boxplot1.1 <- div.data.food %>%
+  ggplot(aes(x = FOOD, y = VEGETATION)) +
+  geom_boxplot(size = 0.8, fill = 'goldenrod2', alpha = 0.9) +
+  theme_classic() +
+  theme(axis.title = element_text(size = 15),
+        axis.text = element_text(size = 12),
+        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+        plot.tag = element_text(size = 20)) +
+  labs(y = 'Indeks roœlinnoœci', x = 'Grupa pokarmowa',
+       tag = 'B')
+
+
+
+
+
+
+
+div.data.behav <- div.data %>% filter(BEHAV != 'Aerial Forager' &
+                                        BEHAV != 'Stalker' &
+                                        BEHAV != 'Surface diver' &
+                                        BEHAV != 'Aerial insectivore')
+
+
+
+behav_boxplot1.1 <- div.data.behav %>%
+  ggplot(aes(x = BEHAV, y = VEGETATION)) +
+  geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
+  theme_classic() +
+  theme(axis.title = element_text(size = 15),
+        axis.text = element_text(size = 12),
+        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+        plot.tag = element_text(size = 20)) +
+  labs(y = 'Indeks roœlinnoœci', x = 'Grupa behawioralna',
+       tag = 'C')
+
+
+
+
+grid.arrange(ord_boxplot1.1, food_boxplot1.1, behav_boxplot1.1, ncol = 3)
+
+
 
 # Porowanie grup takosnomicznych
 
@@ -358,18 +424,40 @@ div.data %>% group_by(ORDER) %>% summarise(N_GAT = n_distinct(SPECIES),
                                            # IQR_SEALED = IQR(SEALED))
 
 
+
+
+
+kruskal.test(data = div.data.ord, VEGETATION~ORDER)
+
+
+dunnTest(data = div.data.ord, VEGETATION~as.factor(ORDER), method = 'bonferroni')
+
+
+kruskal.test(data = div.data.food, VEGETATION~FOOD)
+
+
+dunnTest(data = div.data.food, VEGETATION~as.factor(FOOD), method = 'bonferroni')
+
+
+kruskal.test(data = div.data.behav, VEGETATION~BEHAV)
+
+
+dunnTest(data = div.data.behav, VEGETATION~as.factor(BEHAV), method = 'bonferroni')
+
+
+
 # Wizualizacja
 
-ord_boxplot1 <- div.data %>% 
-  ggplot(aes(x = ORDER, y = VEGETATION)) +
-  geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks roœlinnoœci', x = 'Rz¹d',
-       tag = 'A')
+# ord_boxplot1 <- div.data %>% 
+#   ggplot(aes(x = ORDER, y = VEGETATION)) +
+#   geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks roœlinnoœci', x = 'Rz¹d',
+#        tag = 'A')
 
 # ord_boxplot2 <- div.data %>% 
 #   ggplot(aes(x = ORDER, y = WATER)) +
@@ -410,16 +498,16 @@ div.data %>% group_by(FOOD) %>% summarise(N_GAT = n_distinct(SPECIES),
                                            # MEDIANA_SEALED = median(SEALED),
                                            # IQR_SEALED = IQR(SEALED))
 
-food_boxplot1 <- div.data %>%
-  ggplot(aes(x = FOOD, y = VEGETATION)) +
-  geom_boxplot(size = 0.8, fill = 'goldenrod2', alpha = 0.9) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks roœlinnoœci', x = 'Grupa pokarmowa',
-       tag = 'B')
+# food_boxplot1 <- div.data %>%
+#   ggplot(aes(x = FOOD, y = VEGETATION)) +
+#   geom_boxplot(size = 0.8, fill = 'goldenrod2', alpha = 0.9) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks roœlinnoœci', x = 'Grupa pokarmowa',
+#        tag = 'B')
 
 # food_boxplot2 <- div.data %>% 
 #   ggplot(aes(x = FOOD, y = WATER)) +
@@ -460,16 +548,16 @@ div.data %>% group_by(BEHAV) %>% summarise(N_GAT = n_distinct(SPECIES),
                                           # MEDIANA_SEALED = median(SEALED),
                                           # IQR_SEALED = IQR(SEALED))
 
-behav_boxplot1 <- div.data %>%
-  ggplot(aes(x = BEHAV, y = VEGETATION)) +
-  geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
-  theme_classic() +
-  theme(axis.title = element_text(size = 15),
-        axis.text = element_text(size = 12),
-        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-        plot.tag = element_text(size = 20)) +
-  labs(y = 'Indeks roœlinnoœci', x = 'Grupa behawioralna',
-       tag = 'C')
+# behav_boxplot1 <- div.data %>%
+#   ggplot(aes(x = BEHAV, y = VEGETATION)) +
+#   geom_boxplot(size = 0.8, fill = 'deeppink4', alpha = 0.5) +
+#   theme_classic() +
+#   theme(axis.title = element_text(size = 15),
+#         axis.text = element_text(size = 12),
+#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+#         plot.tag = element_text(size = 20)) +
+#   labs(y = 'Indeks roœlinnoœci', x = 'Grupa behawioralna',
+#        tag = 'C')
 
 # behav_boxplot2 <- div.data %>% 
 #   ggplot(aes(x = BEHAV, y = WATER)) +
@@ -501,16 +589,18 @@ behav_boxplot1 <- div.data %>%
 # lepsze wykresy
 
 
-# ord_boxplot1.1 <- div.data %>% filter(ORDER != 'Coraciiformes') %>% 
-#   ggplot(aes(x = ORDER, y = VEGETATION)) +
-#   geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
-#   theme_classic() +
-#   theme(axis.title = element_text(size = 15),
-#         axis.text = element_text(size = 12),
-#         axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
-#         plot.tag = element_text(size = 20)) +
-#   labs(y = 'Indeks roœlinnoœci', x = 'Rz¹d',
-#        tag = 'A')
+
+
+ord_boxplot1.1 <- div.data.ord %>% 
+  ggplot(aes(x = ORDER, y = VEGETATION)) +
+  geom_boxplot(size = 0.8, fill = 'royalblue', alpha = 0.5) +
+  theme_classic() +
+  theme(axis.title = element_text(size = 15),
+        axis.text = element_text(size = 12),
+        axis.text.x = element_text(size = 12, angle = 45, hjust = 1),
+        plot.tag = element_text(size = 20)) +
+  labs(y = 'Indeks roœlinnoœci', x = 'Rz¹d',
+       tag = 'A')
 
 # ord_boxplot2 <- div.data %>% 
 #   ggplot(aes(x = ORDER, y = WATER)) +
